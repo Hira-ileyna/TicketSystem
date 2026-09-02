@@ -1,0 +1,22 @@
+/* EN: Tailwind base/components/utilities layers / TR: Tailwind base/components/utilities katmanları */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-50 text-slate-800;
+}
+
+/* EN: Small reusable status badge classes used across ticket lists / TR: Ticket listelerinde kullanılan küçük durum rozeti sınıfları */
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+.badge-open { @apply bg-blue-100 text-blue-700; }
+.badge-in_progress { @apply bg-amber-100 text-amber-700; }
+.badge-resolved { @apply bg-emerald-100 text-emerald-700; }
+.badge-closed { @apply bg-slate-200 text-slate-600; }
+
+.badge-low { @apply bg-slate-100 text-slate-600; }
+.badge-medium { @apply bg-sky-100 text-sky-700; }
+.badge-high { @apply bg-orange-100 text-orange-700; }
+.badge-critical { @apply bg-red-100 text-red-700; }

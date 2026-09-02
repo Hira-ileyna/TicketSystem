@@ -1,0 +1,11 @@
+<!--
+  EN: Add this key inside ios/Runner/Info.plist (within the outer <dict>) to allow
+      plain HTTP to localhost during local development. Remove/restrict in production.
+  TR: Yerel geliştirme sırasında localhost'a düz HTTP izni vermek için bu anahtarı
+      ios/Runner/Info.plist içine (dış <dict> içinde) ekleyin. Production'da kaldırın/kısıtlayın.
+-->
+<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+</dict>

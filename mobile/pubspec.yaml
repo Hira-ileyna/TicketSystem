@@ -1,0 +1,34 @@
+name: support_ticket_mobile
+description: "Mobile field/employee app for the Multi-Tenant Support Ticket Management System"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+
+  # EN: State management / TR: State yönetimi
+  provider: ^6.1.2
+
+  # EN: HTTP client for API calls / TR: API çağrıları için HTTP istemcisi
+  dio: ^5.4.3+1
+
+  # EN: Secure token storage (Keychain/Keystore) / TR: Güvenli token saklama (Keychain/Keystore)
+  flutter_secure_storage: ^9.2.2
+
+  # EN: Pull-to-refresh / TR: Aşağı çekerek yenileme
+  # (RefreshIndicator is built into Flutter - no extra package required)
+
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
