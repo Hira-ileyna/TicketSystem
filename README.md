@@ -17,7 +17,7 @@ support-ticket-system/
    cd backend
    mvn spring-boot:run
    ```
-   Default SUPER_ADMIN: `superadmin@ticketsystem.com` / `Admin@123456`
+   **Default Admin Credentials:** Configured via environment variables (see `.env.example`)
 
 2. **Frontend** (see `frontend/README.md`)
    ```bash
