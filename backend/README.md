@@ -5,23 +5,22 @@
 1. **Requirements / Gereksinimler:** Java 21, Maven 3.9+, PostgreSQL 14+
 2. Create the database / Veritabanını oluşturun:
    ```sql
-   CREATE DATABASE ticket_system_db;
+   CREATE DATABASE ticket_db;
    ```
-3. Update `src/main/resources/application.yml` with your DB credentials and JWT secret.
-   `application.yml` dosyasındaki DB bilgilerini ve JWT secret'ını güncelleyin.
+3. Copy `.env.example` to `.env` and set `DB_PASSWORD`, `JWT_SECRET` and `ADMIN_PASSWORD`.
+   `.env.example` dosyasını `.env` olarak kopyalayıp bu üç değeri doldurun.
 4. Run / Çalıştırın:
    ```bash
    mvn spring-boot:run
    ```
-5. Swagger UI: http://localhost:8080/swagger-ui.html
+5. Swagger UI: http://localhost:8081/swagger-ui.html
 
-## Default seeded account / Varsayılan hesap
-On first boot a SUPER_ADMIN is seeded (see `DataSeeder.java`):
-- email: `superadmin@ticketsystem.com`
-- password: `Admin@123456`
+## First admin account / İlk yönetici hesabı
+On first boot a SUPER_ADMIN is created from `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+If `ADMIN_PASSWORD` is empty, no account is created.
 
-**Change this password immediately in a real deployment.**
-**Gerçek bir kurulumda bu şifreyi hemen değiştirin.**
+İlk açılışta `ADMIN_EMAIL` ve `ADMIN_PASSWORD` değerleriyle bir SUPER_ADMIN oluşturulur.
+`ADMIN_PASSWORD` boşsa hesap oluşturulmaz.
 
 ## API flow / API akışı
 1. `POST /api/auth/login` → get JWT
