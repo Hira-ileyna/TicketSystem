@@ -84,7 +84,7 @@ Open `http://localhost:5173`.
 
 ### 3. Mobile app
 
-Set `baseUrl` in `lib/utils/api_constants.dart` to your backend address (port `8081`), then:
+The app targets the Android emulator by default. For a simulator or a real device, change `baseUrl` in `lib/utils/api_constants.dart`, then:
 
 ```bash
 cd mobile
