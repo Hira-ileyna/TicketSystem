@@ -8,9 +8,9 @@ flutter pub get
 ```
 
 1. Update the backend URL in `lib/utils/api_constants.dart`:
-   - Android emulator → `http://10.0.2.2:8080/api` (default)
-   - iOS simulator → `http://localhost:8080/api`
-   - Physical device → `http://<your-machine-LAN-ip>:8080/api`
+   - Android emulator → `http://10.0.2.2:8081/api` (default)
+   - iOS simulator → `http://localhost:8081/api`
+   - Physical device → `http://<your-machine-LAN-ip>:8081/api`
 2. Run:
    ```bash
    flutter run

@@ -5,6 +5,7 @@ import com.ticketsystem.entity.enums.Role;
 import com.ticketsystem.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -23,23 +24,29 @@ public class DataSeeder implements CommandLineRunner {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    private static final String DEFAULT_ADMIN_EMAIL = "superadmin@ticketsystem.com";
-    private static final String DEFAULT_ADMIN_PASSWORD = "Admin@123456";
+    @Value("${app.admin.email}")
+    private String adminEmail;
+
+    @Value("${app.admin.password:}")
+    private String adminPassword;
 
     @Override
     public void run(String... args) {
-        if (!userRepository.existsByEmail(DEFAULT_ADMIN_EMAIL)) {
+        if (!userRepository.existsByEmail(adminEmail)) {
+            if (adminPassword.isBlank()) {
+                log.warn("ADMIN_PASSWORD is not set, SUPER_ADMIN account was not created");
+                return;
+            }
             User superAdmin = User.builder()
                     .fullName("Platform Super Admin")
-                    .email(DEFAULT_ADMIN_EMAIL)
-                    .password(passwordEncoder.encode(DEFAULT_ADMIN_PASSWORD))
+                    .email(adminEmail)
+                    .password(passwordEncoder.encode(adminPassword))
                     .role(Role.ROLE_SUPER_ADMIN)
                     .company(null) // EN: super admin has no single tenant / TR: super admin tek bir kiracıya bağlı değildir
                     .isActive(true)
                     .build();
             userRepository.save(superAdmin);
-            log.info("Seeded default SUPER_ADMIN -> email: {} / password: {} (CHANGE IMMEDIATELY)",
-                    DEFAULT_ADMIN_EMAIL, DEFAULT_ADMIN_PASSWORD);
+            log.info("Seeded SUPER_ADMIN account: {}", adminEmail);
         }
     }
 }
